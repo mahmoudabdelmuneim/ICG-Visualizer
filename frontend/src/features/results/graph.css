@@ -1,0 +1,51 @@
+.graph-canvas {
+  --diagram-grid: light-dark(#bfc9df, #303950);
+  --edge-line: light-dark(#52637f, #93a2bf);
+  --edge-true: light-dark(#236c50, #76d6ac);
+  --edge-false: light-dark(#a33557, #f19bad);
+  --edge-back: light-dark(#643fb2, #b4a2ff);
+  height: clamp(340px, 53vh, 540px);
+  background: var(--inset);
+}
+.graph-canvas-cfg { height: clamp(415px, 59vh, 590px); }
+.graph-canvas .react-flow { --xy-background-color: var(--inset); }
+.graph-canvas .react-flow__controls { border: 1px solid var(--control-border); border-radius: 7px; overflow: hidden; box-shadow: 0 5px 12px var(--shadow); }
+.graph-canvas .react-flow__controls-button { background: var(--raised); color: var(--text); border-color: var(--control-border); }
+.graph-canvas .react-flow__controls-button:hover { background: var(--hover); }
+.graph-canvas .react-flow__controls-button:disabled { color: var(--dim); }
+.graph-canvas .react-flow__attribution { color: var(--muted); background: var(--surface); }
+.graph-canvas .react-flow__attribution a { color: inherit; }
+
+.diagram-node-frame { width: 100%; height: 100%; }
+.node-kind-operator, .node-kind-loop { --node-accent: light-dark(#6439a5, #c2a8ff); }
+.node-kind-literal { --node-accent: light-dark(#8d4c21, #f0c19a); }
+.node-kind-identifier, .node-kind-entry { --node-accent: light-dark(#216c7e, #a6e5e6); }
+.node-kind-control, .node-kind-condition { --node-accent: light-dark(#8d3e75, #efc6e6); }
+.node-kind-declaration { --node-accent: light-dark(#2c6c50, #b6eed0); }
+.node-kind-exit { --node-accent: light-dark(#655475, #e4d2ee); }
+.graph-node-button {
+  width: 100%;
+  height: 100%;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--node-accent, var(--dim)) 46%, var(--surface));
+  border-radius: 8px;
+  color: var(--node-accent, var(--text));
+  background: color-mix(in srgb, var(--node-accent, var(--dim)) 12%, var(--surface));
+  font: 600 13px var(--mono);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.graph-node-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.graph-node-button:hover, .graph-node-button[aria-pressed='true'] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.graph-block-button { display: flex; flex-direction: column; justify-content: center; padding: 0; text-align: left; }
+.graph-block-button .graph-node-label { width: 100%; padding: 7px 10px; }
+.node-kind-entry .graph-block-button, .node-kind-exit .graph-block-button { text-align: center; }
+.graph-node-lines { display: block; width: 100%; padding: 4px 9px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 500; line-height: 16px; }
+.graph-node-lines span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.node-inspector { min-height: 44px; padding: 11px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.6; }
+.node-inspector > span { display: flex; align-items: center; gap: 7px; }
+.node-inspector svg { color: var(--method-accent); }
+.node-inspector-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.node-inspector-title strong { color: var(--primary); font-size: 13px; }
+.node-inspector-title > span { color: var(--dim); font: 500 10.5px var(--mono); }
+.node-inspector pre { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 11.5px/1.6 var(--mono); }
